@@ -9,6 +9,7 @@
       <div class="control w-100">
         <input type="text" class="line" #input [class.isComplete]="todo.isComplete" [readonly]="todo.isComplete"
           [value]="todo.title" (blur)="edit(todo, input.value)" data-cy="task-value">
+        <small *ngIf="todo.description" data-cy="task-description">{{ todo.description }}</small>
       </div>
       <div class="control ml-1">
         <button (click)="delete(todo.id)" data-cy="delete">X</button>

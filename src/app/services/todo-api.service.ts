@@ -21,7 +21,7 @@ export class TodoApiService {
   }
 
   // POST: /tasks
-  createTodo(todo: { title: string }) {
+  createTodo(todo: { title: string; description?: string }) {
     return this.http.post<any>(this.API_URL, todo);
   }
 

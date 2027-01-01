@@ -29,8 +29,8 @@ export class TodoStateService {
   }
 
   // Add a new todo
-  addTodo(title: string) {
-    const newTodo = { title };
+  addTodo(title: string, description?: string) {
+    const newTodo = { title, description: description?.trim() || undefined };
     this.apiService.createTodo(newTodo)
       .subscribe({
           next: (todo) => {
