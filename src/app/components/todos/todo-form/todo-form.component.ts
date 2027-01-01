@@ -21,14 +21,14 @@ export class TodoFormComponent implements OnInit {
       console.log('Invalid Task');
       return;
     }
-    this.stateService.addTodo(this.taskForm.value.title);
+    this.stateService.addTodo(this.taskForm.value.title, this.taskForm.value.description);
     this.taskForm.reset();
   }
 
   private initializeForm(): void {
-    // TODO: Add description field
     this.taskForm = new FormGroup({
-      title: new FormControl('', [Validators.required, Validators.maxLength(100)])
+      title: new FormControl('', [Validators.required, Validators.maxLength(100)]),
+      description: new FormControl('', [Validators.maxLength(500)])
     });
   }
 }
